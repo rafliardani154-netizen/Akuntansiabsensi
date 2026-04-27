@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Absensi Digital — X AKL 3</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0b1120;
+      --navy2: #131d30;
+      --card: #192236;
+      --accent: #3b82f6;
+      --accent2: #60a5fa;
+      --green: #22c55e;
+      --yellow: #f59e0b;
+      --red: #ef4444;
+      --gray: #94a3b8;
+      --border: rgba(255,255,255,0.07);
+      --text: #e2e8f0;
+      --muted: #64748b;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--navy);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--navy2);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--accent), #1d4ed8);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 15px rgba(59,130,246,0.4);
+    }
+
+    .logo-text h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #fff;
+    }
+    .logo-text p {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.5px;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.25);
+      color: var(--green);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'Space Mono', monospace;
+    }
+
+    .dot-live {
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.4); }
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+
+    /* ── Hero bar ── */
+    .hero-bar {
+      background: linear-gradient(135deg, #1e3a5f 0%, #1a2e4a 100%);
+      border: 1px solid rgba(59,130,246,0.2);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bar::before {
+      content: '';
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%);
+    }
+
+    .hero-bar h2 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .hero-bar p {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    .date-display {
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--accent2);
+      margin-top: 10px;
+      background: rgba(59,130,246,0.1);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(59,130,246,0.2);
+    }
+
+    /* ── Stats ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .stat-card:hover { transform: translateY(-2px); }
+    .stat-card:nth-child(1) { border-top: 3px solid var(--green); }
+    .stat-card:nth-child(2) { border-top: 3px solid var(--yellow); }
+    .stat-card:nth-child(3) { border-top: 3px solid var(--accent); }
+    .stat-card:nth-child(4) { border-top: 3px solid var(--red); }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      font-family: 'Space Mono', monospace;
+    }
+    .stat-card:nth-child(1) .stat-num { color: var(--green); }
+    .stat-card:nth-child(2) .stat-num { color: var(--yellow); }
+    .stat-card:nth-child(3) .stat-num { color: var(--accent2); }
+    .stat-card:nth-child(4) .stat-num { color: var(--red); }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── Form Card ── */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent2);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    input, select, textarea {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      padding: 11px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+
+    select option { background: #1e293b; }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    /* ── Keterangan buttons ── */
+    .keterangan-group {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .ket-btn {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s;
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ket-btn .ket-icon { font-size: 20px; }
+
+    .ket-btn:hover { transform: translateY(-2px); }
+
+    .ket-btn.hadir   { border-color: var(--green);  color: var(--green);  background: rgba(34,197,94,0.1); }
+    .ket-btn.sakit   { border-color: var(--yellow); color: var(--yellow); background: rgba(245,158,11,0.1);}
+    .ket-btn.izin    { border-color: var(--accent2);color: var(--accent2);background: rgba(96,165,250,0.1);}
+    .ket-btn.alpa    { border-color: var(--red);    color: var(--red);    background: rgba(239,68,68,0.1); }
+
+    .ket-btn.selected.hadir  { box-shadow: 0 0 0 3px rgba(34,197,94,0.3);  }
+    .ket-btn.selected.sakit  { box-shadow: 0 0 0 3px rgba(245,158,11,0.3); }
+    .ket-btn.selected.izin   { box-shadow: 0 0 0 3px rgba(96,165,250,0.3); }
+    .ket-btn.selected.alpa   { box-shadow: 0 0 0 3px rgba(239,68,68,0.3);  }
+
+    input[type="radio"].ket-radio { display: none; }
+
+    /* ── Divider ── */
+    .divider { height: 1px; background: var(--border); margin: 22px 0; }
+
+    /* ── Submit ── */
+    .btn-submit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--accent), #1d4ed8);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 20px rgba(59,130,246,0.35);
+      margin-top: 22px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(59,130,246,0.5);
+    }
+
+    .btn-submit:active { transform: translateY(0); }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      background: #1e293b;
+      border: 1px solid var(--green);
+      color: var(--green);
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(.34,1.56,.64,1);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── Table ── */
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 20px 28px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .table-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .btn-clear {
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.25);
+      color: var(--red);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-clear:hover { background: rgba(239,68,68,0.2); }
+
+    .table-scroll { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: rgba(255,255,255,0.03);
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(255,255,255,0.025); }
+
+    tbody td {
+      padding: 13px 16px;
+      color: var(--text);
+      vertical-align: middle;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge.hadir  { background: rgba(34,197,94,0.12);  color: var(--green);  }
+    .badge.sakit  { background: rgba(245,158,11,0.12); color: var(--yellow); }
+    .badge.izin   { background: rgba(96,165,250,0.12); color: var(--accent2);}
+    .badge.alpa   { background: rgba(239,68,68,0.12);  color: var(--red);    }
+
+    .no-data {
+      text-align: center;
+      padding: 50px 20px;
+      color: var(--muted);
+    }
+
+    .no-data .no-icon { font-size: 40px; margin-bottom: 12px; }
+    .no-data p { font-size: 14px; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      border-top: 1px solid var(--border);
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .keterangan-group { grid-template-columns: repeat(2, 1fr); }
+      header { padding: 0 16px; }
+      .form-card { padding: 20px 18px; }
+      main { padding: 20px 12px 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">📋</div>
+    <div class="logo-text">
+      <h1>Absensi Digital</h1>
+      <p>KELAS X AKL 3</p>
+    </div>
+  </div>
+  <div class="live-badge"><div class="dot-live"></div>ONLINE</div>
+</header>
+
+<!-- MAIN -->
+<main>
+  <!-- Hero -->
+  <div class="hero-bar">
+    <h2>📚 Sistem Absensi Kelas X AKL 3</h2>
+    <p>Silakan isi data kehadiran dengan lengkap dan benar.</p>
+    <div class="date-display" id="liveDate">Memuat waktu...</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-num" id="cntHadir">0</div><div class="stat-label">✅ Hadir</div></div>
+    <div class="stat-card"><div class="stat-num" id="cntSakit">0</div><div class="stat-label">🤒 Sakit</div></div>
+    <div class="stat-card"><div class="stat-num" id="cntIzin">0</div><div class="stat-label">📝 Izin</div></div>
+    <div class="stat-card"><div class="stat-num" id="cntAlpa">0</div><div class="stat-label">❌ Alpa</div></div>
+  </div>
+
+  <!-- FORM -->
+  <div class="form-card">
+    <div class="section-title">✦ Informasi Kehadiran</div>
+
+    <!-- Tanggal -->
+    <div class="grid-4" style="margin-bottom:16px">
+      <div class="field">
+        <label>Hari</label>
+        <select id="hari">
+          <option value="">— Pilih —</option>
+          <option>Senin</option><option>Selasa</option><option>Rabu</option>
+          <option>Kamis</option><option>Jumat</option><option>Sabtu</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tanggal</label>
+        <input type="number" id="tanggal" min="1" max="31" placeholder="01–31"/>
+      </div>
+      <div class="field">
+        <label>Bulan</label>
+        <select id="bulan">
+          <option value="">— Pilih —</option>
+          <option>Januari</option><option>Februari</option><option>Maret</option>
+          <option>April</option><option>Mei</option><option>Juni</option>
+          <option>Juli</option><option>Agustus</option><option>September</option>
+          <option>Oktober</option><option>November</option><option>Desember</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Tahun</label>
+        <input type="number" id="tahun" placeholder="2025" min="2020" max="2099"/>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">✦ Data Siswa</div>
+
+    <!-- Siswa -->
+    <div class="grid-3" style="margin-bottom:16px">
+      <div class="field">
+        <label>No. Absen</label>
+        <input type="number" id="noAbsen" min="1" max="40" placeholder="01"/>
+      </div>
+      <div class="field">
+        <label>Nama Lengkap</label>
+        <input type="text" id="nama" placeholder="Nama siswa/siswi"/>
+      </div>
+      <div class="field">
+        <label>Alamat</label>
+        <input type="text" id="alamat" placeholder="Alamat tempat tinggal"/>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="section-title">✦ Keterangan Kehadiran</div>
+
+    <div class="keterangan-group">
+      <button class="ket-btn hadir" onclick="selectKet(this,'Hadir')">
+        <span class="ket-icon">✅</span> Hadir
+      </button>
+      <button class="ket-btn sakit" onclick="selectKet(this,'Sakit')">
+        <span class="ket-icon">🤒</span> Sakit
+      </button>
+      <button class="ket-btn izin" onclick="selectKet(this,'Izin')">
+        <span class="ket-icon">📝</span> Izin
+      </button>
+      <button class="ket-btn alpa" onclick="selectKet(this,'Alpa')">
+        <span class="ket-icon">❌</span> Alpa
+      </button>
+    </div>
+
+    <input type="hidden" id="keterangan" value=""/>
+
+    <button class="btn-submit" onclick="submitAbsen()">
+      <span>📤</span> Simpan Absensi
+    </button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrap">
+    <div class="table-header">
+      <h3>📋 Rekap Absensi</h3>
+      <button class="btn-clear" onclick="clearAll()">🗑 Hapus Semua</button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Hari</th>
+            <th>Tanggal</th>
+            <th>Bulan</th>
+            <th>Tahun</th>
+            <th>No. Absen</th>
+            <th>Nama</th>
+            <th>Alamat</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <div class="no-data" id="noData">
+        <div class="no-icon">📭</div>
+        <p>Belum ada data absensi. Isi formulir di atas untuk memulai.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>© 2025 Absensi Digital · Kelas X AKL 3 · Sistem Kehadiran Siswa</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Absensi berhasil disimpan!</div>
+
+<script>
+  // ── Live clock ──
+  const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+  function updateClock() {
+    const now = new Date();
+    const d = days[now.getDay()];
+    const dd = String(now.getDate()).padStart(2,'0');
+    const mm = months[now.getMonth()];
+    const yyyy = now.getFullYear();
+    const hh = String(now.getHours()).padStart(2,'0');
+    const mn = String(now.getMinutes()).padStart(2,'0');
+    const ss = String(now.getSeconds()).padStart(2,'0');
+    document.getElementById('liveDate').textContent = `${d}, ${dd} ${mm} ${yyyy} — ${hh}:${mn}:${ss}`;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // ── Data ──
+  let data = JSON.parse(localStorage.getItem('absensiXAKL3') || '[]');
+
+  // ── Keterangan select ──
+  let selectedKet = '';
+
+  function selectKet(btn, val) {
+    document.querySelectorAll('.ket-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedKet = val;
+    document.getElementById('keterangan').value = val;
+  }
+
+  // ── Submit ──
+  function submitAbsen() {
+    const hari     = document.getElementById('hari').value.trim();
+    const tanggal  = document.getElementById('tanggal').value.trim();
+    const bulan    = document.getElementById('bulan').value.trim();
+    const tahun    = document.getElementById('tahun').value.trim();
+    const noAbsen  = document.getElementById('noAbsen').value.trim();
+    const nama     = document.getElementById('nama').value.trim();
+    const alamat   = document.getElementById('alamat').value.trim();
+    const ket      = selectedKet;
+
+    if (!hari || !tanggal || !bulan || !tahun || !noAbsen || !nama || !alamat || !ket) {
+      showToast('⚠️ Harap lengkapi semua kolom!', false);
+      return;
+    }
+
+    data.push({ hari, tanggal, bulan, tahun, noAbsen, nama, alamat, ket });
+    localStorage.setItem('absensiXAKL3', JSON.stringify(data));
+    renderTable();
+    updateStats();
+    resetForm();
+    showToast('✅ Absensi berhasil disimpan!', true);
+  }
+
+  // ── Render ──
+  function renderTable() {
+    const tbody = document.getElementById('tableBody');
+    const noData = document.getElementById('noData');
+
+    if (data.length === 0) {
+      tbody.innerHTML = '';
+      noData.style.display = 'block';
+      return;
+    }
+
+    noData.style.display = 'none';
+    tbody.innerHTML = data.map((r, i) => `
+      <tr>
+        <td style="color:var(--muted);font-family:'Space Mono',monospace;font-size:12px">${i+1}</td>
+        <td>${r.hari}</td>
+        <td style="font-family:'Spa
